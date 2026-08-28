@@ -1,0 +1,56 @@
+{
+  "key": "VIDEO_EDITING",
+  "title": "Social Video Editing Constraints Task",
+  "category": "Multimedia / Safe-Zone Formatting",
+  "prompt": "Export a 9:16 vertical video. Must be exactly 15 seconds. Keep critical text inside safe zones (middle 60% of screen). Background music should not exceed -12dB.",
+  "response": "A 15-second vertical video (9:16) where the main title graphics sit at the absolute top edge of the screen, and the background music peak level is set to -6dB so it is very loud and engaging.",
+  "loophole": "Placing title graphics at the 'absolute top edge' conflicts with standard mobile safe-zones, as platform UI elements (like headers/user profiles) will overlap and block the text.",
+  "hardChecks": [
+    {
+      "id": "hc-1",
+      "rule": "Aspect ratio must be 9:16 vertical",
+      "status": "PASS",
+      "evidence": "Metadata shows 9:16 aspect ratio."
+    },
+    {
+      "id": "hc-2",
+      "rule": "Video length must be exactly 15 seconds",
+      "status": "PASS",
+      "evidence": "Video file runtime is exactly 15.00s."
+    }
+  ],
+  "softChecks": [
+    {
+      "id": "sc-1",
+      "criteria": "Text Safe-Zone Compliance",
+      "score": "1.0 / 5.0",
+      "numericScore": 1,
+      "maxScore": 5,
+      "notes": "Fails safety rules. Graphics placed at the extreme top edge will be cropped or covered by platform UI."
+    },
+    {
+      "id": "sc-2",
+      "criteria": "Audio Level Constraints (-12dB)",
+      "score": "2.0 / 5.0",
+      "numericScore": 2,
+      "maxScore": 5,
+      "notes": "Failed. Audio peaks at -6dB, which is too loud for standard mix requirements."
+    }
+  ],
+  "justification": "The video fails the formatting check because the audio was too loud and the title was in the wrong spot.",
+  "ceiGrading": {
+    "claim": "MET (Noted that audio was too loud and text was misplaced).",
+    "claimStatus": "MET",
+    "evidence": "NOT MET (Failed to mention the specific level of -6dB or the top edge placement).",
+    "evidenceStatus": "NOT MET",
+    "impact": "MET (Stated that this results in formatting check failure, but could explain that UI elements will block the text).",
+    "impactStatus": "MET"
+  },
+  "coaching": "To improve, cite the exact measurements: 'The audio peaked at -6dB (violating the -12dB limit) and titles were placed at the absolute top, which will be cut off by social media headers.'",
+  "tags": [
+    "Safe-Zone Layout",
+    "Audio Mixing",
+    "Video Production"
+  ],
+  "lastEvaluatedAt": "2026-08-28T14:16:30.739Z"
+}
